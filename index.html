@@ -4,191 +4,220 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kočovce – dôležité kontakty</title>
-<meta name="description" content="Neoficiálna informačná stránka: kontakty obecného úradu Kočovce, úradné hodiny, pošta, odpad a odkazy na oficiálne oznamy.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#1f7a3f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f7a3f'/%3E%3Cpath d='M32 12 14 28h5v22h10V38h6v12h10V28h5z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="description" content="Neoficiálna informačná stránka: kontakty obecného úradu Kočovce, úradné hodiny, pošta, vývoz odpadu a oznamy. Automaticky overované každý týždeň.">
+<meta name="theme-color" content="#4f8a6e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f8a6e'/%3E%3Cpath d='M32 13 14 29h5v21h10V38h6v12h10V29h5z' fill='%23fffdf8'/%3E%3C/svg%3E">
+<!-- Tento súbor je generovaný skriptom build.py zo šablóny template.html. Upravujte šablónu. -->
 <style>
 :root{
-  --bg:#f4f8f4; --surface:#ffffff; --ink:#15261b; --muted:#53665a;
-  --green:#1f7a3f; --green-ink:#ffffff; --green-soft:#e3f1e6; --line:#d5e4d8;
-  --warn-bg:#fff6dc; --warn-ink:#5c4400; --warn-line:#f0d58a;
+  --bg:#f6f4ee; --surface:#fffdf8; --ink:#25332c; --muted:#66746b;
+  --brand:#4f8a6e; --brand-2:#79ab8f; --brand-ink:#ffffff;
+  --soft:#e8f1eb; --soft-ink:#2f5a46; --line:#e6e2d6;
+  --note-bg:#fbf1de; --note-ink:#6b4c17; --note-line:#efd9ad;
+  --shadow:0 1px 2px rgba(40,60,50,.06),0 6px 20px rgba(40,60,50,.06);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0f1712; --surface:#17221b; --ink:#e7f1ea; --muted:#9db3a4;
-    --green:#3fae66; --green-ink:#08130c; --green-soft:#1d3325; --line:#2a3d30;
-    --warn-bg:#33290b; --warn-ink:#f5dd98; --warn-line:#5b4a17;
+    --bg:#141b18; --surface:#1c2622; --ink:#e5eee8; --muted:#9fb1a6;
+    --brand:#86c3a3; --brand-2:#5f9c7e; --brand-ink:#0f1a15;
+    --soft:#233830; --soft-ink:#bfe3cf; --line:#2c3a34;
+    --note-bg:#352b18; --note-ink:#f2d9a6; --note-line:#56462a;
+    --shadow:none;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0f1712; --surface:#17221b; --ink:#e7f1ea; --muted:#9db3a4;
-  --green:#3fae66; --green-ink:#08130c; --green-soft:#1d3325; --line:#2a3d30;
-  --warn-bg:#33290b; --warn-ink:#f5dd98; --warn-line:#5b4a17;
+  --bg:#141b18; --surface:#1c2622; --ink:#e5eee8; --muted:#9fb1a6;
+  --brand:#86c3a3; --brand-2:#5f9c7e; --brand-ink:#0f1a15;
+  --soft:#233830; --soft-ink:#bfe3cf; --line:#2c3a34;
+  --note-bg:#352b18; --note-ink:#f2d9a6; --note-line:#56462a;
+  --shadow:none;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--green)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--brand)}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
-header{background:var(--green);color:var(--green-ink);padding:22px 0 18px}
-header h1{margin:0;font-size:1.6rem;line-height:1.2}
-header p{margin:4px 0 0;opacity:.9}
-.badge{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:999px;background:var(--green-ink);color:var(--green);font-size:.78rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
-.notice{margin:16px 0;padding:12px 14px;border:1px solid var(--warn-line);background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;font-size:.93rem}
-.notice strong{display:block;margin-bottom:2px}
-.notice a{color:inherit;font-weight:600}
-nav.jump{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
-nav.jump a{flex:0 0 auto;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:.9rem;font-weight:600}
-section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;scroll-margin-top:12px}
-section h2{margin:0 0 10px;font-size:1.2rem;color:var(--green)}
-section h3{margin:16px 0 6px;font-size:1rem}
-.addr{margin:0 0 12px;color:var(--muted)}
-.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:10px 14px;margin:8px 0;border-radius:12px;background:var(--green);color:var(--green-ink);text-decoration:none;font-weight:700}
-.btn small{font-weight:500;opacity:.9}
-.btn.alt{background:var(--green-soft);color:var(--ink)}
+header{background:linear-gradient(135deg,#4f8a6e,#7fae94);color:#fff;padding:22px 0 20px}
+header h1{margin:0;font-size:1.55rem;line-height:1.2;letter-spacing:-.01em}
+header p{margin:4px 0 0;opacity:.92}
+.badge{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.note{margin:14px 0 4px;padding:11px 14px;border:1px solid var(--note-line);background:var(--note-bg);color:var(--note-ink);border-radius:14px;font-size:.9rem}
+.note strong{display:block}
+.note a{color:inherit;font-weight:600}
+.alert{margin:12px 0;padding:11px 14px;border-radius:14px;background:var(--note-bg);color:var(--note-ink);border:1px solid var(--note-line);font-size:.93rem}
+.alert ul{margin:6px 0 0;padding-left:18px}
+.alert a{color:inherit}
+
+/* karty */
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.tablist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tab{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:9px 4px 8px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;box-shadow:var(--shadow)}
+.tab svg{width:22px;height:22px;stroke:var(--brand);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.tab[aria-selected="true"] svg{stroke:var(--brand-ink)}
+.tab:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:14px 0;box-shadow:var(--shadow)}
+.js .panel[hidden]{display:none}
+.panel h2{margin:0 0 4px;font-size:1.25rem}
+.panel h3{margin:18px 0 6px;font-size:.98rem;color:var(--soft-ink)}
+.lead{margin:0 0 12px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:10px 16px;margin:8px 0;border-radius:14px;background:var(--brand);color:var(--brand-ink);text-decoration:none;font-weight:700}
+.btn small{font-weight:500;opacity:.92}
+.btn.alt{background:var(--soft);color:var(--soft-ink)}
 ul.list{list-style:none;margin:0;padding:0}
-ul.list li{padding:10px 0;border-top:1px solid var(--line)}
+ul.list li{padding:11px 0;border-top:1px solid var(--line)}
 ul.list li:first-child{border-top:0}
-ul.list .role{display:block;font-weight:600}
-ul.list .links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.95rem}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{text-align:left;padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}
-th{width:34%;font-weight:600}
+.role{display:block;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.95rem}
+table{width:100%;border-collapse:collapse;font-size:.97rem}
+th,td{text-align:left;padding:9px 4px;border-top:1px solid var(--line);vertical-align:top}
+th{width:36%;font-weight:600}
 tr:first-child th,tr:first-child td{border-top:0}
+tr.today th,tr.today td{background:var(--soft);color:var(--soft-ink)}
+tr.today th{border-radius:10px 0 0 10px;padding-left:10px}
+tr.today td{border-radius:0 10px 10px 0}
 .off{color:var(--muted)}
 .cal li{display:flex;gap:12px;align-items:baseline}
-.cal .d{flex:0 0 76px;font-weight:700;font-variant-numeric:tabular-nums}
-.src{font-size:.82rem;color:var(--muted);margin:10px 0 0}
-.sos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.sos a{display:block;text-align:center;padding:12px 6px;border-radius:12px;background:var(--green-soft);color:var(--ink);text-decoration:none}
-.sos b{display:block;font-size:1.4rem;color:var(--green)}
-footer{padding:8px 0 40px;font-size:.85rem;color:var(--muted)}
+.cal .d{flex:0 0 88px;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft-ink)}
+.tag{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--brand);color:var(--brand-ink);font-size:.75rem;font-weight:700}
+.empty{color:var(--muted)}
+.src{font-size:.83rem;color:var(--muted);margin:12px 0 0}
+.news{display:block;text-decoration:none;color:inherit}
+.news .nd{display:block;font-size:.8rem;color:var(--muted)}
+.news .nt{display:block;font-weight:650;color:var(--brand)}
+.news .ns{display:block;font-size:.9rem;color:var(--muted)}
+.sos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.sos a{display:block;text-align:center;padding:14px 6px;border-radius:14px;background:var(--soft);color:var(--soft-ink);text-decoration:none;font-size:.9rem}
+.sos b{display:block;font-size:1.5rem}
+footer{padding:4px 0 40px;font-size:.84rem;color:var(--muted)}
+footer a{color:inherit}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 <header>
   <div class="wrap">
     <span class="badge">Neoficiálna stránka</span>
     <h1>Kočovce – dôležité kontakty</h1>
-    <p>Obecný úrad, pošta, odpad a oznamy na jednom mieste</p>
+    <p>Úrad, pošta, odpad a oznamy po ruke</p>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="notice" role="note">
+<div class="wrap">
+  <div class="note" role="note">
     <strong>Toto nie je oficiálna stránka obce Kočovce.</strong>
-    Ide o neoficiálny informačný prehľad. Údaje boli prevzaté z oficiálneho webu obce
-    <a href="https://www.kocovce.sk/">www.kocovce.sk</a> a overené 1. 12. 2026. Pred návštevou si údaje overte tam alebo telefonicky.
+    Údaje sa každý týždeň automaticky preberajú z <a href="https://www.kocovce.sk/">www.kocovce.sk</a>. Naposledy overené: 1. 12. 2026.
   </div>
+  
+</div>
 
-  <nav class="jump" aria-label="Rýchla navigácia">
-    <a href="#urad">Obecný úrad</a>
-    <a href="#hodiny">Úradné hodiny</a>
-    <a href="#posta">Pošta</a>
-    <a href="#odpad">Odpad</a>
-    <a href="#oznamy">Oznamy</a>
-    <a href="#tiesen">Tiesňové linky</a>
-  </nav>
+<nav class="tabs" aria-label="Sekcie">
+  <div class="wrap tablist" role="tablist">
+    <a class="tab" role="tab" id="t-urad" href="#urad" aria-controls="urad"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>Obecný úrad</a>
+    <a class="tab" role="tab" id="t-hodiny" href="#hodiny" aria-controls="hodiny"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Úradné hodiny</a>
+    <a class="tab" role="tab" id="t-posta" href="#posta" aria-controls="posta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Pošta</a>
+    <a class="tab" role="tab" id="t-odpad" href="#odpad" aria-controls="odpad"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Odpad</a>
+    <a class="tab" role="tab" id="t-oznamy" href="#oznamy" aria-controls="oznamy"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10H4zM17 9a4 4 0 0 1 0 6"/></svg>Oznamy</a>
+    <a class="tab" role="tab" id="t-tiesen" href="#tiesen" aria-controls="tiesen"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Tiesňové linky</a>
+  </div>
+</nav>
 
-  <section id="urad">
+<main class="wrap">
+  <section class="panel" id="urad" role="tabpanel" aria-labelledby="t-urad">
     <h2>Obecný úrad Kočovce</h2>
-    <p class="addr">Kočovce 280, 916 31 Kočovce · IČO 00311685</p>
+    <p class="lead">Kočovce 280, 916 31 Kočovce · IČO 00311685</p>
     <a class="btn" href="tel:+421327461221">Zavolať na úrad <small>032 / 746 12 21</small></a>
     <a class="btn alt" href="mailto:info@kocovce.sk">Napísať e-mail <small>info@kocovce.sk</small></a>
     <a class="btn alt" href="https://www.google.com/maps/search/?api=1&amp;query=Obecn%C3%BD+%C3%BArad+Ko%C4%8Dovce+280">Navigovať na úrad <small>mapa</small></a>
-
     <h3>Kontakty podľa agendy</h3>
     <ul class="list">
-      <li><span class="role">Starosta obce</span>
-        <span class="links"><a href="tel:+421907783651">0907 783 651</a><a href="mailto:starosta@kocovce.sk">starosta@kocovce.sk</a></span></li>
-      <li><span class="role">Sekretariát, podateľňa, pokladňa 1</span>
-        <span class="links"><a href="tel:+421327461221">032 / 746 12 21</a><a href="mailto:podatelna@kocovce.sk">podatelna@kocovce.sk</a></span></li>
-      <li><span class="role">Matrika, evidencia obyvateľov, dane a poplatky</span>
-        <span class="links"><a href="tel:+421327461224">032 / 746 12 24</a><a href="mailto:matrika@kocovce.sk">matrika@kocovce.sk</a></span></li>
-      <li><span class="role">Účtáreň, zverejňovanie zmlúv</span>
-        <span class="links"><a href="tel:+421327461223">032 / 746 12 23</a><a href="mailto:financie@kocovce.sk">financie@kocovce.sk</a></span></li>
-      <li><span class="role">Nájomné byty, verejné obstarávanie</span>
-        <span class="links"><a href="tel:+421327461225">032 / 746 12 25</a><a href="mailto:administrativa@kocovce.sk">administrativa@kocovce.sk</a></span></li>
-      <li><span class="role">Stavebný úrad (Spoločný úrad samosprávy Nové Mesto n/V)</span>
-        <span class="links"><a href="tel:+421327402602">032 / 740 26 02</a><a href="tel:+421327402607">032 / 740 26 07</a></span></li>
-      <li><span class="role">Elektronické podanie</span>
-        <span class="links"><a href="https://www.slovensko.sk">www.slovensko.sk</a></span></li>
+<li><span class="role">Starosta</span><span class="links"><a href="tel:+421907783651">0907 783 651</a><a href="mailto:starosta@kocovce.sk">starosta@kocovce.sk</a></span></li>
+<li><span class="role">Sekretariát starostu, pokladňa 1</span><span class="links"><a href="tel:+421327461221">032 / 746 12 21</a><a href="mailto:oukocovce@kocovce.sk">oukocovce@kocovce.sk</a></span></li>
+<li><span class="role">Podateľňa</span><span class="links"><a href="tel:+421327461221">032 / 746 12 21</a><a href="mailto:podatelna@kocovce.sk">podatelna@kocovce.sk</a><a href="mailto:info@kocovce.sk">info@kocovce.sk</a></span></li>
+<li><span class="role">Stavebný úrad (Spoločný úrad samosprávy Nové Mesto n/V)</span><span class="links"><a href="tel:+421327402602">032 / 740 26 02</a><a href="tel:+421327402607">032 / 740 26 07</a></span></li>
+<li><span class="role">Webmaster</span><span class="links"><a href="tel:+421327461221">032 / 746 12 21</a><a href="mailto:webmaster@kocovce.sk">webmaster@kocovce.sk</a></span></li>
+<li><span class="role">Mzdy a personalistika</span><span class="links"><a href="tel:+421327461221">032 / 746 12 21</a><a href="mailto:mzdovauctaren@kocovce.sk">mzdovauctaren@kocovce.sk</a></span></li>
+<li><span class="role">Matrika, evidencia obyvateľstva, dane a poplatky, pokladňa 2</span><span class="links"><a href="tel:+421327461224">032 / 746 12 24</a><a href="tel:+421910195153">0910 195 153</a><a href="mailto:matrika@kocovce.sk">matrika@kocovce.sk</a></span></li>
+<li><span class="role">Učtáreň, zverejňovanie zmlúv</span><span class="links"><a href="tel:+421327461223">032 / 746 12 23</a><a href="mailto:financie@kocovce.sk">financie@kocovce.sk</a></span></li>
+<li><span class="role">Nájomné byty, pokladňa 3, verejné obstarávanie</span><span class="links"><a href="tel:+421327461225">032 / 746 12 25</a><a href="tel:+421903744710">0903 744 710</a><a href="mailto:administrativa@kocovce.sk">administrativa@kocovce.sk</a></span></li>
+      <li><span class="role">Elektronické podanie</span><span class="links"><a href="https://www.slovensko.sk">www.slovensko.sk</a></span></li>
     </ul>
-    <p class="src">Zdroj: <a href="https://www.kocovce.sk/kontakty.html">kocovce.sk/kontakty.html</a></p>
+    <p class="src">Zdroj: <a href="https://www.kocovce.sk/kontakty.html">kocovce.sk – Kontakty</a></p>
   </section>
 
-  <section id="hodiny">
-    <h2>Úradné hodiny obecného úradu</h2>
-    <table>
-      <tr><th>Pondelok</th><td>7:30 – 11:30, 12:00 – 15:00</td></tr>
-      <tr><th>Utorok</th><td class="off">nestránkový deň</td></tr>
-      <tr><th>Streda</th><td>7:30 – 11:30, 12:00 – 17:00</td></tr>
-      <tr><th>Štvrtok</th><td>7:30 – 11:30, 12:00 – 15:00</td></tr>
-      <tr><th>Piatok</th><td>7:30 – 11:30</td></tr>
-      <tr><th>So – Ne</th><td class="off">zatvorené</td></tr>
+  <section class="panel" id="hodiny" role="tabpanel" aria-labelledby="t-hodiny">
+    <h2>Úradné hodiny</h2>
+    <p class="lead">Obecný úrad Kočovce</p>
+    <table data-hours>
+<tr><th>Pondelok</th><td>7:30 – 11:30<br>12:00 – 15:00</td></tr>
+<tr><th>Utorok</th><td class="off">nestránkový deň<br>7:00 – 14:30</td></tr>
+<tr><th>Streda</th><td>7:30 – 11:30<br>12:00 – 17:00</td></tr>
+<tr><th>Štvrtok</th><td>7:30 – 11:30<br>12:00 – 15:00</td></tr>
+<tr><th>Piatok</th><td>7:30 – 11:30</td></tr>
+<tr><th>So – Ne</th><td class="off">zatvorené</td></tr>
     </table>
-    <p class="src">Pri vybavovaní pohrebu je matričný úrad k dispozícii aj počas nestránkových dní.<br>
-    Zdroj: <a href="https://www.kocovce.sk/kontakty.html#mid_516339">kocovce.sk – Úradné hodiny</a> (aktualizované 20. 5. 2026)</p>
+    <p class="src">V prípade vybavovania pohrebu je matričný úrad k dispozícii i počas nestránkových dní.<br>Zdroj: <a href="https://www.kocovce.sk/kontakty.html#mid_516339">kocovce.sk – Úradné hodiny</a> (obcou aktualizované 20.5.2026)</p>
   </section>
 
-  <section id="posta">
+  <section class="panel" id="posta" role="tabpanel" aria-labelledby="t-posta">
     <h2>Pošta Kočovce</h2>
-    <p class="addr">Kočovce 384, 916 31 Kočovce</p>
+    <p class="lead">Kočovce 384, 916 31 Kočovce</p>
     <a class="btn" href="tel:+421327798134">Zavolať na poštu <small>032 / 779 81 34</small></a>
-    <h3>Otváracie hodiny od 1. 5. 2026</h3>
-    <table>
-      <tr><th>Pondelok</th><td>8:00 – 10:00, 14:00 – 15:00</td></tr>
-      <tr><th>Utorok</th><td>8:00 – 10:00, 14:00 – 15:00</td></tr>
-      <tr><th>Streda</th><td>13:00 – 16:00</td></tr>
-      <tr><th>Štvrtok</th><td>8:00 – 10:00, 14:00 – 15:00</td></tr>
-      <tr><th>Piatok</th><td>8:00 – 10:00, 14:00 – 15:00</td></tr>
-      <tr><th>So – Ne</th><td class="off">zatvorené</td></tr>
+    
+    <h3>Otváracie hodiny (platné od 01.05.2026)</h3>
+    <table data-hours>
+<tr><th>Pondelok</th><td>08:00 – 10:00<br>14:00 – 15:00</td></tr>
+<tr><th>Utorok</th><td>08:00 – 10:00<br>14:00 – 15:00</td></tr>
+<tr><th>Streda</th><td>13:00 – 16:00</td></tr>
+<tr><th>Štvrtok</th><td>08:00 – 10:00<br>14:00 – 15:00</td></tr>
+<tr><th>Piatok</th><td>08:00 – 10:00<br>14:00 – 15:00</td></tr>
+<tr><th>So – Ne</th><td class="off">zatvorené</td></tr>
     </table>
-    <p class="src">Pošta býva občas mimoriadne zatvorená – aktuálne zmeny zverejňuje obec v
-    <a href="https://www.kocovce.sk/oznamy/posta--oznamy.html">oznamoch pošty</a>. Pozor: staršie hodiny na stránke „Služby a firmy“ už neplatia.</p>
+    <p class="src">Mimoriadne zatvorenie pošty zverejňuje obec v <a href="https://www.kocovce.sk/oznamy/posta--oznamy.html">oznamoch pošty</a>.</p>
   </section>
 
-  <section id="odpad">
+  <section class="panel" id="odpad" role="tabpanel" aria-labelledby="t-odpad">
     <h2>Odpad</h2>
-    <h3>Vývoz – december 2026</h3>
+    <h3>Najbližší vývoz</h3>
     <ul class="list cal">
-      <li><span class="d">St 10. 12.</span><span>Komunálny odpad</span></li>
-      <li><span class="d">Ut 15. 12.</span><span>Odpad z textilu</span></li>
-      <li><span class="d">Po 21. 12.</span><span>Trojzber – plasty, kovy, tetrapaky (žlté vrece)</span></li>
-      <li><span class="d">St 23. 12.</span><span>Komunálny odpad</span></li>
-      <li><span class="d">Ut 29. 12.</span><span>Sklo</span></li>
+<li><span class="d">Ut 1. 12.</span><span>Olej <span class="tag">dnes</span></span></li>
+<li><span class="d">Št 10. 12.</span><span>Komunálny odpad</span></li>
+<li><span class="d">Ut 15. 12.</span><span>Odpad z textilu</span></li>
+<li><span class="d">Po 21. 12.</span><span>Trojzber (plasty, tetrapaky, kovy)</span></li>
+<li><span class="d">St 23. 12.</span><span>Komunálny odpad</span></li>
+<li><span class="d">Ut 29. 12.</span><span>Sklo</span></li>
     </ul>
+    <p class="src">Kalendár na január 2027 obec zatiaľ nezverejnila.</p>
     <a class="btn alt" href="https://www.kocovce.sk/odpadove-hospodarstvo-0.html">Celý kalendár vývozu <small>kocovce.sk</small></a>
-
     <h3>Zberné miesto za Spoločenským domom</h3>
-    <table>
-      <tr><th>1. sobota v mesiaci</th><td>13:00 – 16:00</td></tr>
-      <tr><th>Každá streda</th><td>nov – feb: 14:00 – 16:00<br>mar – okt: 15:00 – 17:00</td></tr>
-    </table>
-
+    <p style="margin:0">Otvorené vždy prvá sobota v mesiaci od 13.00 do 16.00 hod. a každú stredu november - február od 14.00 do 16.00 hod. marec – október od 15.00 do 17.00 hod.</p>
     <h3>Ako triediť</h3>
     <ul class="list">
       <li><span class="role">Žlté vrece – trojzber</span>plasty, kovové obaly a tetrapaky spolu</li>
       <li><span class="role">Modré vrece – papier</span>noviny, letáky, kartóny, krabice</li>
       <li><span class="role">Zelené kontajnery – sklo</span>na stojiskách v obci</li>
-      <li><span class="role">BRKO (kuchynský bioodpad)</span>120 l nádoby na stojiskách v obci</li>
+      <li><span class="role">BRKO – kuchynský bioodpad</span>120 l nádoby na stojiskách v obci</li>
     </ul>
     <p class="src">Bytové domy používajú 1100 l kontajnery. Zdroj: <a href="https://www.kocovce.sk/odpadove-hospodarstvo-0.html">kocovce.sk – Odpadové hospodárstvo</a></p>
   </section>
 
-  <section id="oznamy">
-    <h2>Oznamy a novinky</h2>
-    <p>Aktuálne oznamy vždy čítajte na oficiálnych kanáloch obce:</p>
+  <section class="panel" id="oznamy" role="tabpanel" aria-labelledby="t-oznamy">
+    <h2>Oznamy</h2>
+    <p class="lead">Najnovšie z oficiálneho webu obce</p>
+    <ul class="list">
+<li><a class="news" href="https://www.kocovce.sk/oznamy/mikulasska-akcia-pozvanka-0.html"><span class="nd">27. 11. 2026</span><span class="nt">Mikulášska akcia - pozvánka</span><span class="ns">Obec Kočovce a Komisia kultúry a športu v spolupráci s agentúrou Pro – Staff Vás pozývajú na Mikulášsku akciu. Príďte si užiť čarovné mikulášske popoludnie plné zábavy a…</span></a></li>
+<li><a class="news" href="https://www.kocovce.sk/oznamy/turbonet-akcia.html"><span class="nd">25. 11. 2026</span><span class="nt">Turbonet - akcia</span><span class="ns">V národnom projekte Online žiak môžu žiaci so špeciálnymi výchovno-vzdelávacími potrebami alebo z rodín v hmotnej núdzi získať poukaz na internet do domácnosti na dva…</span></a></li>
+<li><a class="news" href="https://www.kocovce.sk/oznamy/posta--oznamy.html"><span class="nd">23. 11. 2026</span><span class="nt">POŠTA  - OZNAMY</span><span class="ns">Vedúca pošty v Kočovciach Vám oznamuje, že pošta bude dňa 25.11.2026 (streda) ZATVORENÁ dňa 26.11.2026 (štvrtok) bude otvorená od 13:00 - 16:00 hod.Dňa 30.11.2026…</span></a></li>
+<li><a class="news" href="https://www.kocovce.sk/oznamy/rodicovsky-ples-beckov-pozvanka.html"><span class="nd">11. 11. 2026</span><span class="nt">Rodičovský ples Beckov - pozvánka</span><span class="ns">ZŠ s MŠ J. M. Hurbana v spolupráci s Obcou Beckov Vás srdečne pozývajú na Rodičovský ples, ktorý sa uskutoční 22. januára 2027 o 19:00 hod. v Kultúrnom dome Beckov. Cena…</span></a></li>
+<li><a class="news" href="https://www.kocovce.sk/oznamy/oznamenie-vysledkov-miestneho-referenda-v-obci-kocovce--ktore-sa-konalo-dna-07-11-2026.html"><span class="nd">9. 11. 2026</span><span class="nt">Oznámenie výsledkov Miestneho referenda v obci Kočovce, ktoré sa konalo dňa 07.11.2026</span><span class="ns">Obec Kočovce oznamuje občanom výsledky Miestneho referenda v obci Kočovce, ktoré sa konalo dňa 07.11.2026. V obci Kočovce sa zistili tieto výsledky:Počet voličov…</span></a></li>
+<li><a class="news" href="https://www.kocovce.sk/oznamy/obec-kocovce-oznamuje-obcanom-vysledky-volieb-do-organom-samospravy-obce--ktore-sa-konali-dna-24-10-2026-.html"><span class="nd">24. 10. 2026</span><span class="nt">Obec Kočovce oznamuje občanom výsledky volieb do orgánom samosprávy obce, ktoré sa konali dňa 24.10.2026.</span><span class="ns">Zápisnice z okrskových volebných komisií budú zverejnené až po oficiálnom vyhlásení výsledkov volieb Štátnou volebnou komisiou.</span></a></li>
+    </ul>
     <a class="btn" href="https://www.kocovce.sk/uradna-tabula-0.html">Úradná tabuľa <small>kocovce.sk</small></a>
-    <a class="btn alt" href="https://kocovce.munipolis.sk/registracia">Oznamy do mobilu (MUNIPOLIS) <small>SMS / e-mail / app</small></a>
-    <a class="btn alt" href="https://www.kocovce.sk/">Novinky na webe obce <small>kocovce.sk</small></a>
-    <h3>Najbližšie podujatie</h3>
-    <p style="margin:0"><b>Mikulášska akcia – so 5. 12. 2026 o 15:00</b>, Spoločenský dom Kočovce.
-    <a href="https://www.kocovce.sk/oznamy/mikulasska-akcia-pozvanka-0.html">Pozvánka</a></p>
+    <a class="btn alt" href="https://kocovce.munipolis.sk/registracia">Oznamy do mobilu (MUNIPOLIS) <small>SMS / e-mail</small></a>
   </section>
 
-  <section id="tiesen">
+  <section class="panel" id="tiesen" role="tabpanel" aria-labelledby="t-tiesen">
     <h2>Tiesňové linky</h2>
     <div class="sos">
       <a href="tel:112"><b>112</b>Jednotné číslo</a>
@@ -200,8 +229,44 @@ footer{padding:8px 0 40px;font-size:.85rem;color:var(--muted)}
 </main>
 
 <footer class="wrap">
-  <p><b>Neoficiálna informačná stránka.</b> Nie je prevádzkovaná Obcou Kočovce ani Slovenskou poštou a nenahrádza oficiálne zdroje. Údaje overené 1. 12. 2026 z
-  <a href="https://www.kocovce.sk/">www.kocovce.sk</a>. Ak nájdete chybu, platí vždy informácia obecného úradu.</p>
+  <p><b>Neoficiálna informačná stránka.</b> Nie je prevádzkovaná Obcou Kočovce ani Slovenskou poštou a nenahrádza oficiálne zdroje. V prípade rozporu platí informácia obecného úradu na <a href="https://www.kocovce.sk/">www.kocovce.sk</a>. <a href="https://github.com/Nekris1/kocovce-kontakty">Zdrojový kód</a></p>
 </footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var ids=tabs.map(function(t){return t.getAttribute('aria-controls')});
+  function show(id,focus){
+    if(ids.indexOf(id)<0) id=ids[0];
+    tabs.forEach(function(t){
+      var on=t.getAttribute('aria-controls')===id;
+      t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+      if(on&&focus) t.focus();
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(e){
+      e.preventDefault();var id=t.getAttribute('aria-controls');
+      try{history.replaceState(null,'','#'+id)}catch(_){}
+      show(id);
+      var bar=document.querySelector('.tabs'),top=bar.getBoundingClientRect().top+window.scrollY;
+      if(window.scrollY>top) window.scrollTo({top:top,behavior:'smooth'});
+    });
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(d){e.preventDefault();var n=tabs[(i+d+tabs.length)%tabs.length];show(n.getAttribute('aria-controls'),true);}
+    });
+  });
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+  show(location.hash.slice(1));
+  // zvýrazni dnešný deň v tabuľkách hodín
+  var days=['Nedeľa','Pondelok','Utorok','Streda','Štvrtok','Piatok','Sobota'];
+  var today=days[new Date().getDay()];
+  [].forEach.call(document.querySelectorAll('[data-hours] th'),function(th){
+    if(th.textContent.trim()===today) th.parentNode.className='today';
+  });
+})();
+</script>
 </body>
 </html>

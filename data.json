@@ -1,0 +1,315 @@
+{
+ "kontakty": {
+  "contacts": [
+   {
+    "roles": [
+     "starosta"
+    ],
+    "phones": [
+     {
+      "tel": "+421907783651",
+      "label": "0907 783 651"
+     }
+    ],
+    "emails": [
+     "starosta@kocovce.sk"
+    ]
+   },
+   {
+    "roles": [
+     "sekretariát starostu",
+     "pokladňa 1"
+    ],
+    "phones": [
+     {
+      "tel": "+421327461221",
+      "label": "032 / 746 12 21"
+     }
+    ],
+    "emails": [
+     "oukocovce@kocovce.sk"
+    ]
+   },
+   {
+    "roles": [
+     "podateľňa"
+    ],
+    "phones": [
+     {
+      "tel": "+421327461221",
+      "label": "032 / 746 12 21"
+     }
+    ],
+    "emails": [
+     "podatelna@kocovce.sk",
+     "info@kocovce.sk"
+    ]
+   },
+   {
+    "roles": [
+     "stavebný úrad"
+    ],
+    "phones": [
+     {
+      "tel": "+421327402602",
+      "label": "032 / 740 26 02"
+     },
+     {
+      "tel": "+421327402607",
+      "label": "032 / 740 26 07"
+     }
+    ],
+    "emails": []
+   },
+   {
+    "roles": [
+     "webmaster"
+    ],
+    "phones": [
+     {
+      "tel": "+421327461221",
+      "label": "032 / 746 12 21"
+     }
+    ],
+    "emails": [
+     "webmaster@kocovce.sk"
+    ]
+   },
+   {
+    "roles": [
+     "mzdy a personalistika"
+    ],
+    "phones": [
+     {
+      "tel": "+421327461221",
+      "label": "032 / 746 12 21"
+     }
+    ],
+    "emails": [
+     "mzdovauctaren@kocovce.sk"
+    ]
+   },
+   {
+    "roles": [
+     "matrika",
+     "evidencia obyvateľstva",
+     "dane a poplatky",
+     "pokladňa 2"
+    ],
+    "phones": [
+     {
+      "tel": "+421327461224",
+      "label": "032 / 746 12 24"
+     },
+     {
+      "tel": "+421910195153",
+      "label": "0910 195 153"
+     }
+    ],
+    "emails": [
+     "matrika@kocovce.sk"
+    ]
+   },
+   {
+    "roles": [
+     "učtáreň",
+     "zverejňovanie zmlúv"
+    ],
+    "phones": [
+     {
+      "tel": "+421327461223",
+      "label": "032 / 746 12 23"
+     }
+    ],
+    "emails": [
+     "financie@kocovce.sk"
+    ]
+   },
+   {
+    "roles": [
+     "nájomné byty",
+     "pokladňa 3",
+     "verejné obstarávanie"
+    ],
+    "phones": [
+     {
+      "tel": "+421327461225",
+      "label": "032 / 746 12 25"
+     },
+     {
+      "tel": "+421903744710",
+      "label": "0903 744 710"
+     }
+    ],
+    "emails": [
+     "administrativa@kocovce.sk"
+    ]
+   }
+  ],
+  "hours": [
+   {
+    "day": "Pondelok",
+    "parts": [
+     "7:30 – 11:30",
+     "12:00 – 15:00"
+    ]
+   },
+   {
+    "day": "Utorok",
+    "parts": [
+     "nestránkový deň",
+     "7:00 – 14:30"
+    ]
+   },
+   {
+    "day": "Streda",
+    "parts": [
+     "7:30 – 11:30",
+     "12:00 – 17:00"
+    ]
+   },
+   {
+    "day": "Štvrtok",
+    "parts": [
+     "7:30 – 11:30",
+     "12:00 – 15:00"
+    ]
+   },
+   {
+    "day": "Piatok",
+    "parts": [
+     "7:30 – 11:30"
+    ]
+   }
+  ],
+  "hours_note": "V prípade vybavovania pohrebu je matričný úrad k dispozícii i počas nestránkových dní.",
+  "hours_updated": "20.5.2026",
+  "verified": "2026-12-01"
+ },
+ "posta": {
+  "hours": [
+   {
+    "day": "Pondelok",
+    "parts": [
+     "08:00 – 10:00",
+     "14:00 – 15:00"
+    ]
+   },
+   {
+    "day": "Utorok",
+    "parts": [
+     "08:00 – 10:00",
+     "14:00 – 15:00"
+    ]
+   },
+   {
+    "day": "Streda",
+    "parts": [
+     "13:00 – 16:00"
+    ]
+   },
+   {
+    "day": "Štvrtok",
+    "parts": [
+     "08:00 – 10:00",
+     "14:00 – 15:00"
+    ]
+   },
+   {
+    "day": "Piatok",
+    "parts": [
+     "08:00 – 10:00",
+     "14:00 – 15:00"
+    ]
+   }
+  ],
+  "since": "01.05.2026",
+  "extra": [],
+  "verified": "2026-12-01"
+ },
+ "odpad": {
+  "events": [
+   {
+    "date": "2026-12-01",
+    "kind": "OLEJ"
+   },
+   {
+    "date": "2026-12-10",
+    "kind": "KOMUNÁLNY ODPAD"
+   },
+   {
+    "date": "2026-12-15",
+    "kind": "ODPAD Z TEXTILU"
+   },
+   {
+    "date": "2026-12-21",
+    "kind": "TROJZBER (plasty, tetrapaky, kovy)"
+   },
+   {
+    "date": "2026-12-23",
+    "kind": "KOMUNÁLNY ODPAD"
+   },
+   {
+    "date": "2026-12-29",
+    "kind": "SKLO"
+   }
+  ],
+  "months": [
+   {
+    "year": 2026,
+    "month": 12,
+    "published": true
+   },
+   {
+    "year": 2027,
+    "month": 1,
+    "published": false
+   }
+  ],
+  "zberne": "vždy prvá sobota v mesiaci od 13.00 do 16.00 hod. a každú stredu november - február od 14.00 do 16.00 hod. marec – október od 15.00 do 17.00 hod.",
+  "verified": "2026-12-01"
+ },
+ "oznamy": {
+  "items": [
+   {
+    "title": "Mikulášska akcia - pozvánka",
+    "date": "2026-11-27",
+    "href": "https://www.kocovce.sk/oznamy/mikulasska-akcia-pozvanka-0.html",
+    "summary": "Obec Kočovce a Komisia kultúry a športu v spolupráci s agentúrou Pro – Staff Vás pozývajú na Mikulášsku akciu. Príďte si užiť čarovné mikulášske popoludnie plné zábavy a…"
+   },
+   {
+    "title": "Turbonet - akcia",
+    "date": "2026-11-25",
+    "href": "https://www.kocovce.sk/oznamy/turbonet-akcia.html",
+    "summary": "V národnom projekte Online žiak môžu žiaci so špeciálnymi výchovno-vzdelávacími potrebami alebo z rodín v hmotnej núdzi získať poukaz na internet do domácnosti na dva…"
+   },
+   {
+    "title": "POŠTA  - OZNAMY",
+    "date": "2026-11-23",
+    "href": "https://www.kocovce.sk/oznamy/posta--oznamy.html",
+    "summary": "Vedúca pošty v Kočovciach Vám oznamuje, že pošta bude dňa 25.11.2026 (streda) ZATVORENÁ dňa 26.11.2026 (štvrtok) bude otvorená od 13:00 - 16:00 hod.Dňa 30.11.2026…"
+   },
+   {
+    "title": "Rodičovský ples Beckov - pozvánka",
+    "date": "2026-11-11",
+    "href": "https://www.kocovce.sk/oznamy/rodicovsky-ples-beckov-pozvanka.html",
+    "summary": "ZŠ s MŠ J. M. Hurbana v spolupráci s Obcou Beckov Vás srdečne pozývajú na Rodičovský ples, ktorý sa uskutoční 22. januára 2027 o 19:00 hod. v Kultúrnom dome Beckov. Cena…"
+   },
+   {
+    "title": "Oznámenie výsledkov Miestneho referenda v obci Kočovce, ktoré sa konalo dňa 07.11.2026",
+    "date": "2026-11-09",
+    "href": "https://www.kocovce.sk/oznamy/oznamenie-vysledkov-miestneho-referenda-v-obci-kocovce--ktore-sa-konalo-dna-07-11-2026.html",
+    "summary": "Obec Kočovce oznamuje občanom výsledky Miestneho referenda v obci Kočovce, ktoré sa konalo dňa 07.11.2026. V obci Kočovce sa zistili tieto výsledky:Počet voličov…"
+   },
+   {
+    "title": "Obec Kočovce oznamuje občanom výsledky volieb do orgánom samosprávy obce, ktoré sa konali dňa 24.10.2026.",
+    "date": "2026-10-24",
+    "href": "https://www.kocovce.sk/oznamy/obec-kocovce-oznamuje-obcanom-vysledky-volieb-do-organom-samospravy-obce--ktore-sa-konali-dna-24-10-2026-.html",
+    "summary": "Zápisnice z okrskových volebných komisií budú zverejnené až po oficiálnom vyhlásení výsledkov volieb Štátnou volebnou komisiou."
+   }
+  ],
+  "verified": "2026-12-01"
+ },
+ "checked": "2026-12-01",
+ "stale": []
+}
