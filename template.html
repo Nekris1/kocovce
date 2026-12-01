@@ -41,6 +41,8 @@ header{background:linear-gradient(135deg,#4f8a6e,#7fae94);color:#fff;padding:22p
 header h1{margin:0;font-size:1.55rem;line-height:1.2;letter-spacing:-.01em}
 header p{margin:4px 0 0;opacity:.92}
 .badge{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.source{margin:12px 0 0;font-size:.9rem;color:var(--muted)}
+.source a{font-weight:600}
 .note{margin:14px 0 4px;padding:11px 14px;border:1px solid var(--note-line);background:var(--note-bg);color:var(--note-ink);border-radius:14px;font-size:.9rem}
 .note strong{display:block}
 .note a{color:inherit;font-weight:600}
@@ -105,11 +107,7 @@ footer a{color:inherit}
 </header>
 
 <div class="wrap">
-  <div class="note" role="note">
-    <strong>Toto nie je oficiálna stránka obce Kočovce.</strong>
-    Údaje sa každý týždeň automaticky preberajú z <a href="https://www.kocovce.sk/">www.kocovce.sk</a>. Naposledy overené: {{CHECKED}}.
-  </div>
-  {{STALE_WARNING}}
+  <p class="source">Informácie čerpáme z oficiálnej stránky obce <a href="https://www.kocovce.sk/">www.kocovce.sk</a></p>
 </div>
 
 <nav class="tabs" aria-label="Sekcie">
@@ -201,7 +199,7 @@ footer a{color:inherit}
 </main>
 
 <footer class="wrap">
-  <p><b>Neoficiálna informačná stránka.</b> Nie je prevádzkovaná Obcou Kočovce ani Slovenskou poštou a nenahrádza oficiálne zdroje. V prípade rozporu platí informácia obecného úradu na <a href="https://www.kocovce.sk/">www.kocovce.sk</a>. <a href="https://github.com/Nekris1/kocovce-kontakty">Zdrojový kód</a></p>
+  <p><b>Neoficiálna informačná stránka.</b> Nie je prevádzkovaná Obcou Kočovce ani Slovenskou poštou a nenahrádza oficiálne zdroje. V prípade rozporu platí informácia obecného úradu na <a href="https://www.kocovce.sk/">www.kocovce.sk</a>. Údaje aktualizované {{CHECKED}}. <a href="https://github.com/Nekris1/kocovce-kontakty">Zdrojový kód</a></p>
 </footer>
 
 <script>

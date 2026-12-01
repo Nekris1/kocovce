@@ -292,23 +292,12 @@ def main() -> int:
     # staré termíny odpadu z predchádzajúcej verzie odfiltrujeme
     data["odpad"]["events"] = [e for e in data["odpad"]["events"] if e["date"] >= TODAY.isoformat()]
     data["posta"]["extra"] = [e for e in data["posta"]["extra"] if e["date"] >= TODAY.isoformat()]
-    data["checked"] = TODAY.isoformat()
+    data["checked"] = min(data[k]["verified"] for k in ("kontakty", "posta", "odpad", "oznamy"))
     data["stale"] = stale
-
-    names = {"kontakty": "kontakty a úradné hodiny", "posta": "pošta", "odpad": "odpad", "oznamy": "oznamy"}
-    warning = ""
-    if stale:
-        def skd(iso):
-            d = dt.date.fromisoformat(iso)
-            return f"{d.day}. {d.month}. {d.year}"
-        lst = ", ".join(f"{names[k]} (naposledy overené {skd(data[k]['verified'])})" for k in stale)
-        warning = (f'<div class="alert" role="status"><strong>Niektoré údaje sa pri poslednej kontrole nepodarilo '
-                   f'overiť:</strong> {esc(lst)}. Overte ich na <a href="{BASE}/">kocovce.sk</a>.</div>')
 
     k, p, o, n = data["kontakty"], data["posta"], data["odpad"], data["oznamy"]
     repl = {
-        "CHECKED": f"{TODAY.day}. {TODAY.month}. {TODAY.year}",
-        "STALE_WARNING": warning,
+        "CHECKED": "{d.day}. {d.month}. {d.year}".format(d=dt.date.fromisoformat(data["checked"])),
         "CONTACTS": r_contacts(k["contacts"]),
         "OFFICE_HOURS": r_hours(k["hours"]),
         "OFFICE_NOTE": esc(k["hours_note"]),

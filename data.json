@@ -311,10 +311,5 @@
   "verified": "2026-12-01"
  },
  "checked": "2026-12-01",
- "stale": [
-  "kontakty",
-  "posta",
-  "odpad",
-  "oznamy"
- ]
+ "stale": []
 }

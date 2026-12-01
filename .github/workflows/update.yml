@@ -1,15 +1,14 @@
-name: Týždenná aktualizácia a nasadenie
+name: Nasadenie stránky
 
+# Údaje sa aktualizujú na počítači (kocovce.sk blokuje servery GitHubu cez hCaptcha).
+# Po každom pushnutí nového index.html sa stránka znovu nasadí na GitHub Pages.
 on:
-  schedule:
-    - cron: "0 4 * * 1"   # každý pondelok 04:00 UTC (5:00 / 6:00 slovenského času)
-  workflow_dispatch:       # ručné spustenie z karty Actions
   push:
     branches: [main]
-    paths: ["template.html", "build.py", ".github/workflows/update.yml"]
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -18,27 +17,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update:
+  deploy:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Stiahnuť údaje z kocovce.sk a vygenerovať stránku
-        run: python build.py
-      - name: Uložiť zmeny do repozitára
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html data.json
-          git diff --cached --quiet || git commit -m "Automatická aktualizácia údajov $(date -u +%F)"
-          git push
-      - name: Pripraviť stránku
-        run: mkdir -p _site && cp index.html _site/ && touch _site/.nojekyll
+      - run: mkdir -p _site && cp index.html _site/ && touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
