@@ -34,7 +34,10 @@ def fetch(path: str) -> str:
     url = path if path.startswith("http") else BASE + path
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", errors="replace")
+        body = r.read().decode("utf-8", errors="replace")
+        if "--debug" in sys.argv:
+            print(f"[debug] {url} -> {r.status} {len(body)} B: {re.sub(chr(10)+'|\\s+', ' ', body[:300])}", file=sys.stderr)
+        return body
 
 
 def text(fragment: str) -> str:
