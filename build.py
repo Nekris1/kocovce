@@ -314,7 +314,10 @@ def main() -> int:
     out = re.sub(r"\{\{(\w+)\}\}", lambda m: repl[m.group(1)], tpl)
     (ROOT / "index.html").write_text(out, "utf-8")
     data_file.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf-8")
-    print(f"OK {TODAY} – zastarané: {stale or 'nič'}")
+    if stale:
+        print(f"POZOR: nepodarilo sa overiť: {', '.join(stale)} – ostali posledné overené údaje.")
+    else:
+        print(f"OK – všetky údaje overené {TODAY.day}. {TODAY.month}. {TODAY.year}")
     return 0
 
 
