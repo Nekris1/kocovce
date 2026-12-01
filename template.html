@@ -84,6 +84,7 @@ tr.today td{border-radius:0 10px 10px 0}
 .cal .d{flex:0 0 88px;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft-ink)}
 .tag{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--brand);color:var(--brand-ink);font-size:.75rem;font-weight:700}
 .empty{color:var(--muted)}
+.cal li[hidden],.tag[hidden],[data-dated][hidden],[data-dated] li[hidden]{display:none}
 .src{font-size:.83rem;color:var(--muted);margin:12px 0 0}
 .news{display:block;text-decoration:none;color:inherit}
 .news .nd{display:block;font-size:.8rem;color:var(--muted)}
@@ -230,6 +231,23 @@ footer a{color:inherit}
   });
   window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
   show(location.hash.slice(1));
+  // dnešný dátum na Slovensku (YYYY-MM-DD) – podľa neho sa skryjú prešlé termíny
+  var iso=function(d){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Bratislava',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)};
+  var now=new Date(), t0=iso(now), t1=iso(new Date(now.getTime()+864e5));
+  var cal=document.querySelectorAll('.cal li[data-date]'), shown=0;
+  [].forEach.call(cal,function(li){
+    var d=li.getAttribute('data-date'), tag=li.querySelector('.tag');
+    var past=d<t0; li.hidden=past||shown>=8; if(!li.hidden) shown++;
+    if(tag){ if(d===t0){tag.textContent='dnes';tag.hidden=false}
+             else if(d===t1){tag.textContent='zajtra';tag.hidden=false}
+             else tag.hidden=true; }
+  });
+  var empty=document.querySelector('.cal [data-empty]'); if(empty) empty.hidden=shown>0;
+  [].forEach.call(document.querySelectorAll('[data-dated]'),function(box){
+    var left=0;
+    [].forEach.call(box.querySelectorAll('li[data-date]'),function(li){li.hidden=li.getAttribute('data-date')<t0; if(!li.hidden) left++;});
+    box.hidden=left===0;
+  });
   // zvýrazni dnešný deň v tabuľkách hodín
   var days=['Nedeľa','Pondelok','Utorok','Streda','Štvrtok','Piatok','Sobota'];
   var today=days[new Date().getDay()];

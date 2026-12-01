@@ -84,6 +84,7 @@ tr.today td{border-radius:0 10px 10px 0}
 .cal .d{flex:0 0 88px;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft-ink)}
 .tag{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--brand);color:var(--brand-ink);font-size:.75rem;font-weight:700}
 .empty{color:var(--muted)}
+.cal li[hidden],.tag[hidden],[data-dated][hidden],[data-dated] li[hidden]{display:none}
 .src{font-size:.83rem;color:var(--muted);margin:12px 0 0}
 .news{display:block;text-decoration:none;color:inherit}
 .news .nd{display:block;font-size:.8rem;color:var(--muted)}
@@ -179,14 +180,15 @@ footer a{color:inherit}
     <h2>Odpad</h2>
     <h3>Najbližší vývoz</h3>
     <ul class="list cal">
-<li><span class="d">Ut 1. 12.</span><span>Olej <span class="tag">dnes</span></span></li>
-<li><span class="d">Št 10. 12.</span><span>Komunálny odpad</span></li>
-<li><span class="d">Ut 15. 12.</span><span>Odpad z textilu</span></li>
-<li><span class="d">Po 21. 12.</span><span>Trojzber (plasty, tetrapaky, kovy)</span></li>
-<li><span class="d">St 23. 12.</span><span>Komunálny odpad</span></li>
-<li><span class="d">Ut 29. 12.</span><span>Sklo</span></li>
+<li data-date="2026-12-01"><span class="d">Ut 1. 12.</span><span>Olej<span class="tag" hidden></span></span></li>
+<li data-date="2026-12-10"><span class="d">Št 10. 12.</span><span>Komunálny odpad<span class="tag" hidden></span></span></li>
+<li data-date="2026-12-15"><span class="d">Ut 15. 12.</span><span>Odpad z textilu<span class="tag" hidden></span></span></li>
+<li data-date="2026-12-21"><span class="d">Po 21. 12.</span><span>Trojzber (plasty, tetrapaky, kovy)<span class="tag" hidden></span></span></li>
+<li data-date="2026-12-23"><span class="d">St 23. 12.</span><span>Komunálny odpad<span class="tag" hidden></span></span></li>
+<li data-date="2026-12-29"><span class="d">Ut 29. 12.</span><span>Sklo<span class="tag" hidden></span></span></li>
+<li class="empty" data-empty hidden>Ďalšie termíny zatiaľ nie sú na stránke – pozrite celý kalendár obce.</li>
     </ul>
-    <p class="src">Kalendár na január 2027 obec zatiaľ nezverejnila.</p>
+    <p class="src">Kalendár na január 2027, február 2027 obec zatiaľ nezverejnila.</p>
     <a class="btn alt" href="https://www.kocovce.sk/odpadove-hospodarstvo-0.html">Celý kalendár vývozu <small>kocovce.sk</small></a>
     <h3>Zberné miesto za Spoločenským domom</h3>
     <p style="margin:0">Otvorené vždy prvá sobota v mesiaci od 13.00 do 16.00 hod. a každú stredu november - február od 14.00 do 16.00 hod. marec – október od 15.00 do 17.00 hod.</p>
@@ -258,6 +260,23 @@ footer a{color:inherit}
   });
   window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
   show(location.hash.slice(1));
+  // dnešný dátum na Slovensku (YYYY-MM-DD) – podľa neho sa skryjú prešlé termíny
+  var iso=function(d){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Bratislava',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)};
+  var now=new Date(), t0=iso(now), t1=iso(new Date(now.getTime()+864e5));
+  var cal=document.querySelectorAll('.cal li[data-date]'), shown=0;
+  [].forEach.call(cal,function(li){
+    var d=li.getAttribute('data-date'), tag=li.querySelector('.tag');
+    var past=d<t0; li.hidden=past||shown>=8; if(!li.hidden) shown++;
+    if(tag){ if(d===t0){tag.textContent='dnes';tag.hidden=false}
+             else if(d===t1){tag.textContent='zajtra';tag.hidden=false}
+             else tag.hidden=true; }
+  });
+  var empty=document.querySelector('.cal [data-empty]'); if(empty) empty.hidden=shown>0;
+  [].forEach.call(document.querySelectorAll('[data-dated]'),function(box){
+    var left=0;
+    [].forEach.call(box.querySelectorAll('li[data-date]'),function(li){li.hidden=li.getAttribute('data-date')<t0; if(!li.hidden) left++;});
+    box.hidden=left===0;
+  });
   // zvýrazni dnešný deň v tabuľkách hodín
   var days=['Nedeľa','Pondelok','Utorok','Streda','Štvrtok','Piatok','Sobota'];
   var today=days[new Date().getDay()];

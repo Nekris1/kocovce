@@ -155,7 +155,7 @@ def parse_odpad() -> dict:
     events = []
     months = []
     y, mth = TODAY.year, TODAY.month
-    for _ in range(2):
+    for _ in range(3):  # tento a dva nasledujúce mesiace
         page = fetch(f"/odpadove-hospodarstvo-0/mid/442545/md1/{mth}/md2/{y}/.html")
         legend = dict(re.findall(r'id="legend-text-442545-(\d+)" class="legend-text">([^<]+)<', page))
         if not legend:
@@ -233,15 +233,15 @@ def r_contacts(contacts: list[dict]) -> str:
 
 
 def r_odpad(o: dict) -> str:
-    if not o["events"]:
-        return '<li class="empty">Najbližšie termíny zatiaľ nie sú v kalendári obce zverejnené.</li>'
+    # Všetky budúce termíny s dátumom; prešlé skryje a štítky dnes/zajtra doplní prehliadač.
     out = []
-    for ev in o["events"][:10]:
+    for ev in o["events"]:
         d = dt.date.fromisoformat(ev["date"])
-        kind = ev["kind"].capitalize() if ev["kind"].isupper() else ev["kind"]
-        kind = re.sub(r"^Trojzber", "Trojzber", kind.replace("TROJZBER", "Trojzber"))
-        today = ' <span class="tag">dnes</span>' if d == TODAY else ""
-        out.append(f'<li><span class="d">{sk_date(d)}</span><span>{esc(kind)}{today}</span></li>')
+        kind = ev["kind"].capitalize() if ev["kind"].isupper() else ev["kind"].replace("TROJZBER", "Trojzber")
+        out.append(f'<li data-date="{d.isoformat()}"><span class="d">{sk_date(d)}</span>'
+                   f'<span>{esc(kind)}<span class="tag" hidden></span></span></li>')
+    out.append('<li class="empty" data-empty' + ('' if not o["events"] else ' hidden') +
+               '>Ďalšie termíny zatiaľ nie sú na stránke – pozrite celý kalendár obce.</li>')
     return "\n".join(out)
 
 
@@ -255,8 +255,8 @@ def r_months_note(o: dict) -> str:
 def r_posta_extra(p: dict) -> str:
     if not p["extra"]:
         return ""
-    items = "".join(f"<li>{esc(e['text'])}</li>" for e in p["extra"])
-    return f'<div class="alert"><strong>Mimoriadne zmeny</strong><ul>{items}</ul></div>'
+    items = "".join(f'<li data-date="{e["date"]}">{esc(e["text"])}</li>' for e in p["extra"])
+    return f'<div class="alert" data-dated><strong>Mimoriadne zmeny</strong><ul>{items}</ul></div>'
 
 
 def r_oznamy(o: dict) -> str:
