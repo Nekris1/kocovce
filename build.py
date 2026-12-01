@@ -21,7 +21,7 @@ BASE = "https://www.kocovce.sk"
 ROOT = Path(__file__).resolve().parent
 TZ = ZoneInfo("Europe/Bratislava")
 TODAY = dt.datetime.now(TZ).date()
-UA = "Mozilla/5.0 (compatible; kocovce-kontakty-bot; +https://github.com/Nekris1/kocovce-kontakty)"
+UA = "Mozilla/5.0 (compatible; kocovce-bot; +https://github.com/Nekris1/kocovce)"
 
 DAYS = ["Pondelok", "Utorok", "Streda", "Štvrtok", "Piatok", "Sobota", "Nedeľa"]
 DAYS_SHORT = ["Po", "Ut", "St", "Št", "Pi", "So", "Ne"]

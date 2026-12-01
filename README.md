@@ -1,6 +1,6 @@
 # Kočovce – dôležité kontakty (neoficiálna stránka)
 
-Verejná stránka: https://nekris1.github.io/kocovce-kontakty/
+Verejná stránka: https://nekris1.github.io/kocovce/
 
 Neoficiálny mobilný prehľad kontaktov obecného úradu Kočovce, úradných hodín, pošty, vývozu odpadu a oznamov.
 Nie je prevádzkovaný Obcou Kočovce. Údaje sa preberajú z oficiálneho webu https://www.kocovce.sk/.
@@ -9,7 +9,7 @@ Nie je prevádzkovaný Obcou Kočovce. Údaje sa preberajú z oficiálneho webu 
 Web kocovce.sk blokuje servery GitHubu (hCaptcha), preto sa údaje aktualizujú ručne z počítača:
 
 ```bash
-cd "$(mktemp -d)" && gh repo clone Nekris1/kocovce-kontakty . -- -q && ./update.sh
+cd "$(mktemp -d)" && gh repo clone Nekris1/kocovce . -- -q && ./update.sh
 ```
 
 `build.py` stiahne aktuálne údaje, vygeneruje `index.html` zo šablóny `template.html` a po pushnutí ho

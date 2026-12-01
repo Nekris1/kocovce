@@ -10,5 +10,5 @@ if git diff --cached --quiet; then
 else
   git commit -qm "Aktualizácia údajov $(date +%F)"
   git push -q
-  echo "Hotovo – nové údaje budú online o 1–2 minúty: https://nekris1.github.io/kocovce-kontakty/"
+  echo "Hotovo – nové údaje budú online o 1–2 minúty: https://nekris1.github.io/kocovce/"
 fi
